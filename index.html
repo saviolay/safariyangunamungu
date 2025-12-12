@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>SAFARI YANGU NA MUNGU</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{--bg:#0f1724;--card:#0b1220;--accent:#06b6d4;--muted:#9aa4b2;--white:#ecf0f6}
+  *{box-sizing:border-box;font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial}
+  body{
+    margin:0;
+    background:linear-gradient(180deg,#071028 0%, #071b2f 100%);
+    color:var(--white);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px
+  }
+  .wrap{width:100%;max-width:980px;display:grid;grid-template-columns:420px 1fr;gap:28px}
+  .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02));border-radius:14px;padding:20px;box-shadow:0 6px 24px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+  .cover{height:560px;border-radius:10px;background-size:cover;background-position:center}
+
+  .meta h1{margin:0;font-size:22px}
+  .meta p{color:var(--muted);margin:8px 0 18px}
+  .price{font-size:28px;font-weight:700;color:var(--accent);margin-bottom:14px}
+
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px; justify-content: space-between; align-items: center;}
+  .btn{flex:1;padding:12px;border-radius:10px;background:#3b82f6;border:1px solid rgba(255,255,255,0.03);cursor:pointer;text-align:center}
+  .btn.primary{background:linear-gradient(90deg, var(--accent), #3b82f6);color:#012;font-weight:700}
+  .btn.admin{background:#ef4444;color:#fff;font-weight:700}
+
+  .small{font-size:13px;color:var(--muted)}
+  .instructions{background:rgba(255,255,255,0.02);padding:12px;border-radius:8px;margin-top:10px;color:var(--muted)}
+  .success{background:linear-gradient(90deg,#16a34a,#4ade80);color:#012;padding:12px;border-radius:8px;margin-top:12px;display:none}
+
+  label{display:block;margin-top:12px;font-size:13px;color:var(--muted)}
+  input,textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--white);margin-top:6px}
+
+  .pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .pay-option{padding:12px;border-radius:10px;background:rgba(255,255,255,0.02);cursor:pointer;border:1px solid rgba(255,255,255,0.03);text-align:center}
+
+  footer{margin-top:16px;color:var(--muted);font-size:13px}
+  @media (max-width:880px){.wrap{grid-template-columns:1fr;} .cover{height:360px}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="card">
+    <div class="cover" id="cover" style="background-image:url('cover.jpeg');"></div>
+    <div style="display:flex;gap:10px;margin-top:12px">
+      <img src="cover.jpeg" style="width:64px;height:64px;border-radius:8px">
+      <div>
+        <div class="small">MWL DISMAS KAPINGU</div>
+        <div style="font-weight:700">MWL DISMAS KAPINGU</div>
+        <div class="small" style="margin-top:6px">8000/= — Toleo la elektroniki (PDF)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card meta">
+    <h1>SAFARI YANGU NA MUNGU — Tenga sifa fupi hapa</h1>
+    <p class="small">Muhtasari mfupi wa kitabu (1-2 sentensi). Can be changed easily.</p>
+
+    <div class="price">8000/=</div>
+
+    <div class="btn-row">
+      <div style="display:flex; gap:10px; flex:1">
+        <div class="btn primary" id="buyNow">Lipa Sasa</div>
+        <div class="btn" id="preview" onclick="goToRegister()">Angalia Sampuli</div>
+      </div>
+      <div>
+        <a href="admin.html" class="btn admin">Admin</a>
+      </div>
+    </div>
+
+    <div id="paySection" style="display:none">
+      <div class="small">Chagua njia ya kulipa:</div>
+      <div class="pay-grid">
+        <div class="pay-option" data-method="mpesa">M-Pesa</div>
+        <div class="pay-option" data-method="tigopesa">TigoPesa</div>
+        <div class="pay-option" data-method="airtel">Airtel Money</div>
+        <div class="pay-option" data-method="other">SimuBank / Bank</div>
+      </div>
+
+      <div id="instructions" class="instructions" style="display:none"></div>
+
+      <form id="txForm" style="margin-top:12px">
+        <label>Jina lako (kwa sababu ya risiti / download)</label>
+        <input type="text" id="buyerName" placeholder="Jina lako kamili" required>
+
+        <label>Namba ya simu (iliyotumika kulipia)</label>
+        <input type="text" id="phone" placeholder="07XXXXXXXX" required>
+
+        <label>Kielezi / Transaction Ref (mfano: ABC12345)</label>
+        <input type="text" id="txRef" placeholder="Andika reference ya malipo hapa" required>
+
+        <label class="small">gmail inayopokea kitabu</label>
+        <textarea id="note" placeholder="andika gmail yako utakayopokelea kiatbu" rows="2"></textarea>
+
+        <div style="display:flex;gap:10px;margin-top:10px">
+          <div class="btn primary" id="submitTx">Tuma & Pata Kitabu</div>
+          <div class="btn" id="manual">Nimeshapata Malipo, Tuma Kwako</div>
+        </div>
+      </form>
+
+      <div class="success" id="successBox">
+        <strong>Shukrani! </strong>
+        <div id="successMsg"></div>
+      </div>
+
+      <footer>Unaweza ku-share link hii kwa WhatsApp au Bio yako.</footer>
+    </div>
+  </div>
+</div>
+
+<script>
+  const buyNow = document.getElementById('buyNow');
+  const paySection = document.getElementById('paySection');
+  const payOptions = document.querySelectorAll('.pay-option');
+  const instructions = document.getElementById('instructions');
+  const submitTx = document.getElementById('submitTx');
+  const successBox = document.getElementById('successBox');
+
+  buyNow.addEventListener('click', () => {
+    paySection.style.display = 'block';
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+  });
+
+  payOptions.forEach(opt => {
+    opt.addEventListener('click', () => {
+      showInstructions(opt.dataset.method);
+      document.querySelectorAll('.pay-option').forEach(x => x.style.borderColor = 'rgba(255,255,255,0.03)');
+      opt.style.borderColor = '#06b6d4';
+    });
+  });
+
+  function goToRegister() {
+    window.location.href = "sample.pdf";
+  }
+
+  function showInstructions(method){
+    let text = "";
+    method = method.toLowerCase();
+    if(method === 'mpesa'){
+      text = "<strong>M-PESA</strong><br> kupitia *150*00#.<br>. chagu Tuma pesa <br>.chagua mitandao mingine.<br>.chagua mixx by yas .<br>tuma 8000/= kwenda<strong>0659671633 jina (DISMAS KAPINGU JOSEPH)</strong>";
+    }
+    else if(method === 'tigopesa'){
+      text = "<strong>TigoPesa</strong><br>*150*01# <br>. chagu Tuma pesa.<br>.chagua mixx by yas .<br>.tuma 8000/= kwenda<strong>0659671633 jina (DISMAS KAPINGU JOSEPH)</strong>.";
+    }
+    else if(method === 'airtel'){
+      text = "<strong>Airtel Money</strong><br> kupitia *150*60# <br>2. chagu Tuma pesa <br>.chagua mitandao mingine.<br>.chagua mixx by yas .<br>.tuma 8000/= kwenda<strong>0659671633 jina (DISMAS KAPINGU JOSEPH)</strong>";
+    }
+    else {
+      text = "<strong>SimuBank / Bank</strong><br>Tuma 8000/= kupitia bank/agent.";
+    }
+    instructions.style.display = 'block';
+    instructions.innerHTML = text;
+  }
+
+  submitTx.addEventListener('click', async (e)=>{
+    e.preventDefault();
+
+    const name = document.getElementById('buyerName').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const txRef = document.getElementById('txRef').value.trim();
+    const note = document.getElementById('note').value.trim();
+
+    if(!name || !phone || !txRef){
+      alert('Tafadhali jaza jina, namba ya simu, na transaction ref.');
+      return;
+    }
+
+    const FORMSPREE_URL = "https://formspree.io/f/xzznyevy";
+    const formData = {
+        "buyer_name": name,
+        "phone_number": phone,
+        "reference": txRef,
+        "note": note
+    };
+    // addEventListener button card ipconfig all ping dns addEventListener
+    // 
+ 
+    try {
+      const response = await fetch(FORMSPREE_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData)
+      });
+
+      if(response.ok){
+        successBox.style.display = 'block';
+        document.getElementById('successMsg').innerText = "Taarifa zimetumwa. Tutakutumia kitabu baada ya kuthibitisha malipo!";
+      } else {
+        alert("Hatukuweza kutuma taarifa. Jaribu tena.");
+      }
+    } catch(error){
+      alert("Tatizo la mtandao: " + error);
+    }
+  });
+
+  document.getElementById('manual').addEventListener('click', (e)=>{
+    e.preventDefault();
+    const name = document.getElementById('buyerName').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const txRef = document.getElementById('txRef').value.trim();
+    const note = document.getElementById('note').value.trim();
+    const msg = `Nimekamilisha malipo ya 8000/= Jina: ${name}. Simu: ${phone}. Ref: ${txRef}. ${note}`;
+
+    navigator.clipboard.writeText(msg)
+      .then(()=> alert('Ujumbe ume-copy. Tuma kwa WhatsApp.'));
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<title>Tuma Kitabu</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+  font-family: 'Inter', sans-serif;
+  background: #07121f;
+  color: #fff;
+  padding: 40px;
+}
+
+.box {
+  max-width: 450px;
+  margin: auto;
+  background: rgba(255,255,255,0.04);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.4);
+}
+
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 8px;
+  color: #fff;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  background: linear-gradient(90deg,#06b6d4,#3b82f6);
+  color: #012;
+  font-weight: 700;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+#status {
+  margin-top: 12px;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <h2>Tuma Kitabu kwa Email</h2>
+
+  <label>Email ya Mnunuzi:</label>
+  <input type="email" id="userEmail" placeholder="mfano: mnunuzi@gmail.com">
+
+  <label>Ujumbe kwa Mnunuzi:</label>
+  <textarea id="emailMessage" rows="4" placeholder="andika ujumbe..."></textarea>
+
+  <button onclick="sendMail()">Tuma Email</button>
+
+  <p id="status"></p>
+</div>
+
+<script>
+
+function sendMail() {
+    const email = document.getElementById("userEmail").value.trim();
+    const message = document.getElementById("emailMessage").value.trim();
+
+    if(!email){
+        document.getElementById("status").innerHTML = "<span style='color:red;'>Weka email ya mnunuzi!</span>";
+        return;
+    }
+
+    // Hapa ndio URL ya kitabu chako
+    const bookURL = "https://saviolay.github.io/pakuakitabuchako/";
+
+    const subject = "Kitabu Chako";
+    const body = 
+`Habari, asante kwa kununua kitabu!
+Hapa chini ni link ya kukipakua:
+
+${bookURL}
+
+Ujumbe wako:
+${message}
+
+Asante!`;
+
+    // tumia mailto
+    window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    document.getElementById("status").innerHTML = "<span style='color:lime;'>Inafungua email app kutuma kitabu...</span>";
+}
+
+</script>
+
+</body>
+</html>
+SS

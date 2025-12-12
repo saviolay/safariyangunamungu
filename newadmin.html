@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<title>Tuma Kitabu</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+  body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(180deg,#071028 0%, #071b2f 100%);
+    color: #ecf0f6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+  .box {
+    background: rgba(11,18,32,0.9);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 6px 24px rgba(2,6,23,0.6);
+    width: 350px;
+    text-align: center;
+  }
+  input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: transparent;
+    color: #ecf0f6;
+  }
+  button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(90deg,#06b6d4,#3b82f6);
+    color: #012;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  button:hover {
+    opacity: 0.9;
+  }
+  #status {
+    margin-top: 12px;
+  }
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h2>Tuma PDF ya Kitabu</h2>
+
+  <input type="email" id="email" placeholder="Weka email ya mnunuzi" required>
+  <button onclick="sendPDF()">Tuma Kitabu</button>
+
+  <p id="status"></p>
+</div>
+
+<script>
+function sendPDF() {
+    const email = document.getElementById('email').value.trim();
+    const status = document.getElementById('status');
+
+    if(!email){
+        status.innerHTML = "<span style='color:orange;'>Tafadhali weka email!</span>";
+        return;
+    }
+
+    // URL ya PDF yako kwenye GitHub Pages
+    const pdfURL = "https://username.github.io/folder/kitabu.pdf"; // badilisha hii link
+
+    // Tunga mailto link dynamically
+    const subject = encodeURIComponent("Kitabu chako");
+    const body = encodeURIComponent("Salamu,\n\nAngalia kitabu hiki: " + pdfURL);
+    const mailtoLink = `mailto:${email}?subject=${subject}&body=${body}`;
+
+    // Fungua email client ya user tayari na message
+    window.location.href = mailtoLink;
+
+    // Update status message
+    status.innerHTML = "<span style='color:lime;'>Email imeandaliwa. Bonyeza Send kwenye email client yako!</span>";
+}
+</script>
+
+</body>
+</html>
+S
